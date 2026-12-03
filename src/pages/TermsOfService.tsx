@@ -57,7 +57,7 @@ const COPY: Record<'vi' | 'en', Copy> = {
         body: [
           'NBOX AI cung cấp:',
           [
-            'Ứng dụng AI cài đặt cục bộ (Rendering, Video, Visual, TextureLab, Human Enhancer, Virtual Staging, Prompt, Photo Enhancer, Kitchen Design).',
+            'Ứng dụng AI cài đặt cục bộ (Rendering, Video, Visual, TextureLab, Human Enhancer, Virtual Staging, Prompt, Kitchen Design).',
             'Công cụ AI Flow (Rendering Flow, Video Flow).',
             'Các khóa học trực tuyến NBOX Academy (Render AI, Video AI).',
             'Dịch vụ AI theo dự án (render, cải thiện ảnh, làm phim kiến trúc).',
@@ -204,7 +204,7 @@ const COPY: Record<'vi' | 'en', Copy> = {
         body: [
           'NBOX AI offers:',
           [
-            'Locally installed AI apps (Rendering, Video, Visual, TextureLab, Human Enhancer, Virtual Staging, Prompt, Photo Enhancer, Kitchen Design).',
+            'Locally installed AI apps (Rendering, Video, Visual, TextureLab, Human Enhancer, Virtual Staging, Prompt, Kitchen Design).',
             'AI Flow tools (Rendering Flow, Video Flow).',
             'NBOX Academy online courses (Render AI, Video AI).',
             'Per-project AI services (rendering, image enhancement, architecture filmmaking).',

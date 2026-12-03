@@ -21,7 +21,6 @@ const MAPPING = {
   'human': 'human-enhancer',
   'kitchen': 'kitchen',
   'material': 'material',
-  'photo': 'photo-enhancer',
   'prompt': 'prompt',
   'ren sync': 'render-sync',
   'render': 'render',
