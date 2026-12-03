@@ -31,7 +31,6 @@ const GROUPS = [
       'human-enhancer',
       'virtual',
       'prompt',
-      'photo-enhancer',
       'kitchen',
       'tool-render',
       'tool-video',
