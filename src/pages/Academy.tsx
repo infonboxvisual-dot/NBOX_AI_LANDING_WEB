@@ -12,7 +12,20 @@ export default function Academy() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const agentLink = 'https://academy.nboxvietnam.vn/course/khoa-hoc-ai-agent';
   const videoLink = 'https://academy.nboxvietnam.vn/course/khoa-hoc-archviz-ai-video';
-  const comboLink = 'https://academy.nboxvietnam.vn/combo/combo-ai-agents-archviz-ai-video';
+  // TODO: bổ sung link khi có — để trống thì nút hiển thị nhưng không bấm được
+  const renderRegisterLink = '';
+  const combo2Link = '';
+  const combo3Link = '';
+  const ExtButton = ({ href, className, children }: { href?: string; className: string; children: React.ReactNode }) =>
+    href ? (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+      </a>
+    ) : (
+      <span role="link" aria-disabled="true" className={`${className} cursor-not-allowed opacity-50 pointer-events-none select-none`}>
+        {children}
+      </span>
+    );
   const trialLink = 'https://drive.google.com/drive/folders/1BpgYreZ22JVlrRvumBftILWDlYlTpcqH?usp=sharing';
   const TrialArrow = ({ flip = false }: { flip?: boolean }) => (
     <motion.svg
@@ -45,47 +58,66 @@ export default function Academy() {
 
   const courses: Array<{
     title: string;
-    format: string;
-    content: string[];
+    description: string;
+    perkLabel: string;
+    perk: string;
     image: string;
-    link: string;
-    price?: { old: string; now: string };
+    detailLink: string;
+    internal?: boolean;
+    registerLink: string;
+    isNew?: boolean;
+    price: { old: string; now: string; alumni: string };
     hasGift?: boolean;
   }> = [
     {
-      title: 'AI Agents for Architect',
-      format: language === 'vi' ? 'Video Online' : 'Online Video',
-      price: language === 'vi' ? { old: '6.000.000đ', now: '5.000.000đ' } : { old: '6,000,000 VND', now: '5,000,000 VND' },
-      content: language === 'vi' ? [
-        'Ứng dụng AI Agent vào quy trình thiết kế kiến trúc',
-        'Tự động hóa công việc lặp lại cho kiến trúc sư',
-        'Xây dựng trợ lý AI riêng cho dự án'
-      ] : [
-        'Applying AI Agents to the architectural design workflow',
-        'Automating repetitive tasks for architects',
-        'Building your own AI assistant for projects'
-      ],
-      image: '/app/course-ai-agent.webp',
-      link: agentLink,
-      hasGift: true
+      title: 'Render AI thực chiến',
+      description: language === 'vi'
+        ? 'Hướng dẫn học viên ứng dụng các phần mềm Render AI vào công việc, giúp tăng tốc độ xử lý hình. Đồng thời chia sẻ cách đồng bộ nội-ngoại thất khi dùng AI render nhiều hình.'
+        : 'Learn to apply AI rendering software to your daily work and speed up image processing, plus how to keep interiors and exteriors consistent when rendering many images with AI.',
+      perkLabel: language === 'vi' ? 'Quà tặng' : 'Gift',
+      perk: language === 'vi' ? 'App Render Online & 3 App tiện ích khác' : 'Online Render App & 3 other utility apps',
+      image: '/app/course-render.webp',
+      detailLink: '/courses/course-render-ai',
+      internal: true,
+      registerLink: renderRegisterLink,
+      price: language === 'vi'
+        ? { old: '4.000.000đ', now: '3.600.000đ', alumni: '3.200.000đ' }
+        : { old: '4,000,000 VND', now: '3,600,000 VND', alumni: '3,200,000 VND' },
     },
     {
       title: 'Archviz AI Video',
-      format: language === 'vi' ? 'Video Online' : 'Online Video',
-      price: language === 'vi' ? { old: '2.500.000đ', now: '1.999.000đ' } : { old: '2,500,000 VND', now: '1,999,000 VND' },
-      content: language === 'vi' ? [
-        'Tạo video kiến trúc, nội thất bằng AI',
-        'Công thức tạo prompt chuẩn',
-        'Làm video với công cụ Flow'
-      ] : [
-        'Architectural & interior video creation with AI',
-        'Standardized Prompt Formulas',
-        'Making videos with the Flow tool'
-      ],
+      description: language === 'vi'
+        ? 'Ứng dụng làm video AI cho ngành kiến trúc, diễn họa, nội-ngoại thất... Nắm kỹ cách tạo video AI chất lượng cao trên nhiều mô hình khác nhau. Từ đó xây dựng THCN hiệu quả.'
+        : 'AI video for architecture, visualization, interiors and exteriors. Master high-quality AI video across many models and build an effective personal brand.',
+      perkLabel: language === 'vi' ? 'Quà tặng' : 'Gift',
+      perk: language === 'vi' ? 'App Video Online & 3 App tiện ích khác' : 'Online Video App & 3 other utility apps',
       image: '/app/course-ai-video.webp',
-      link: videoLink
-    }
+      detailLink: videoLink,
+      registerLink: videoLink,
+      isNew: true,
+      price: language === 'vi'
+        ? { old: '2.500.000đ', now: '2.000.000đ', alumni: '1.200.000đ' }
+        : { old: '2,500,000 VND', now: '2,000,000 VND', alumni: '1,200,000 VND' },
+    },
+    {
+      title: 'AI Agents for Architect',
+      description: language === 'vi'
+        ? 'Khóa học sẽ giúp các Kiến trúc sư xây dựng quy trình AI làm việc tự động một cách hiệu quả. Làm việc với Chat GPT, Codex dựng hình và Vibe Code để tự tạo riêng 1 app AI cá nhân.'
+        : 'Helps architects build effective automated AI workflows. Work with ChatGPT, Codex for modeling and Vibe Code to create your own personal AI app.',
+      perkLabel: language === 'vi' ? 'Học thử free' : 'Free trial',
+      perk: language === 'vi' ? 'Liên hệ để nhận hướng dẫn chi tiết' : 'Contact us for detailed instructions',
+      image: '/app/course-ai-agent.webp',
+      detailLink: agentLink,
+      registerLink: agentLink,
+      isNew: true,
+      hasGift: true,
+      price: language === 'vi'
+        ? { old: '6.000.000đ', now: '5.200.000đ', alumni: '4.200.000đ' }
+        : { old: '6,000,000 VND', now: '5,200,000 VND', alumni: '4,200,000 VND' },
+    },
   ];
+
+  const hasAnyGift = courses.some((c) => c.hasGift);
 
   const testimonials = language === 'vi' ? [
     { name: 'KTS. Hoàng Anh', role: 'Designer', text: 'Trước đây mình khá “ngợp” vì có quá nhiều tool AI nhưng không biết áp dụng thế nào. Sau khóa Render AI của NBOX, mình đã hiểu rõ nên dùng AI ở bước nào, tối ưu ra sao và rút ngắn thời gian làm việc đáng kể.' },
@@ -208,69 +240,78 @@ export default function Academy() {
       </div>
 
       {/* Courses */}
-      <section className="max-w-6xl mx-auto px-6 md:px-8 py-8 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      <section className="max-w-7xl mx-auto px-6 md:px-8 py-8 md:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-y-0">
           {courses.map((course, i) => (
-            <motion.div 
+            <motion.div
               key={i}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="glass-card rounded-2xl md:rounded-[1.5rem] overflow-hidden border border-on-surface/10 hover:border-primary/30 transition-all flex flex-col"
+              className="glass-card relative rounded-2xl md:rounded-[1.5rem] overflow-hidden border border-on-surface/10 hover:border-primary/30 transition-all flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-6 lg:gap-0"
             >
               <div className="aspect-video relative overflow-hidden">
-                 <BlurImage src={course.image} alt={course.title} eager />
+                <BlurImage src={course.image} alt={course.title} eager />
+                <span className="absolute left-3 top-3 flex size-9 items-center justify-center rounded-full bg-surface/90 font-headline font-black text-on-surface shadow">
+                  {i + 1}
+                </span>
+                {course.isNew && (
+                  <span className="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow-lg">
+                    New!
+                  </span>
+                )}
               </div>
-              <div className="p-6 md:p-8 space-y-6 flex-grow flex flex-col justify-between">
-                <div className="space-y-4 text-on-surface-variant">
-                   <h3 className="text-xl md:text-2xl font-headline font-black uppercase text-on-surface tracking-tight">{course.title}</h3>
-                   <div className="flex flex-col gap-1">
-                      <span className="text-[9px] font-black uppercase tracking-widest text-primary">{t('academy.card.format')}:</span>
-                      <p className="text-on-surface text-xs md:text-sm font-medium">{course.format}</p>
-                   </div>
-                   <div className="flex flex-col gap-1">
-                      <span className="text-[9px] font-black uppercase tracking-widest text-primary">{t('academy.card.content')}:</span>
-                      <ul className="text-on-surface space-y-1.5">
-                        {course.content.map((item, idx) => (
-                          <li key={idx} className="flex gap-2 text-[10px] md:text-xs text-on-surface-variant">
-                             <span className="text-primary">•</span> {item}
-                          </li>
-                        ))}
-                      </ul>
-                   </div>
+              <h3 className="px-6 md:px-7 pt-6 md:pt-7 flex items-center justify-center text-center text-balance text-xl md:text-2xl font-headline font-black uppercase text-on-surface tracking-tight">{course.title}</h3>
+                  <p className="px-6 md:px-7 pt-4 text-xs md:text-sm leading-relaxed text-on-surface-variant">{course.description}</p>
+                  <div className="px-6 md:px-7 pt-4 flex items-start gap-2 text-xs md:text-sm">
+                    <Gift className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <div>
+                      <span className="font-black uppercase tracking-wider text-on-surface">{course.perkLabel}:</span>{' '}
+                      <span className="text-on-surface-variant">{course.perk}</span>
+                    </div>
+                  </div>
 
-                   {course.price && (
-                     <div className="rounded-2xl border border-primary/20 bg-primary/10 p-4">
-                       <div className="flex items-baseline justify-between gap-3">
-                         <span className="text-[10px] font-black uppercase tracking-[0.22em] text-on-surface/70">
-                           {language === 'vi' ? 'GIÁ KHOÁ HỌC' : 'COURSE PRICE'}
-                         </span>
-                         <span className="text-[11px] font-black tracking-widest text-on-surface/40 line-through">
-                           {language === 'vi' ? renderVnd(course.price.old) : course.price.old}
-                         </span>
-                       </div>
-                       <div className="mt-2 text-center">
-                         <span className="text-3xl md:text-4xl font-black tracking-widest text-on-surface">
-                           {language === 'vi' ? renderVnd(course.price.now) : course.price.now}
-                         </span>
-                         <p className="mt-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-                           {language === 'vi' ? 'Áp dụng tới 25/10' : 'Valid until Oct 25'}
-                         </p>
-                       </div>
-                     </div>
-                   )}
-                </div>
-                
-                <div className="space-y-3">
-                  <a
-                    href={course.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full py-3 md:py-4 rounded-lg border border-primary/30 text-primary font-headline font-black uppercase tracking-[0.1em] text-xs md:text-sm text-center hover:bg-primary/5 transition-colors"
-                  >
-                    {t('course.render.details')}
-                  </a>
-                  {course.hasGift && (
+                  <div className="px-6 md:px-7 pt-5 space-y-3">
+                    <p className="text-center text-sm font-black tracking-widest text-on-surface/40 line-through">
+                      {language === 'vi' ? renderVnd(course.price.old) : course.price.old}
+                    </p>
+                    <div className="rounded-2xl border border-primary/20 bg-primary/10 p-4 text-center">
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface/70">
+                        {language === 'vi' ? 'Đăng ký trong 2026' : 'Register in 2026'}
+                      </p>
+                      <p className="mt-1 text-2xl md:text-3xl font-black tracking-wider text-on-surface">
+                        {language === 'vi' ? renderVnd(course.price.now) : course.price.now}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-primary-container/30 bg-primary-container/10 p-4 text-center">
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface/70">
+                        {language === 'vi' ? 'Giá học viên cũ' : 'Alumni price'}
+                      </p>
+                      <p className="mt-1 text-2xl md:text-3xl font-black tracking-wider text-on-surface">
+                        {language === 'vi' ? renderVnd(course.price.alumni) : course.price.alumni}
+                      </p>
+                    </div>
+                  </div>
+
+                <div className="px-6 md:px-7 pt-6 pb-6 md:pb-7 flex flex-col justify-end gap-3 flex-grow">
+                  {course.internal ? (
+                    <Link
+                      to={course.detailLink}
+                      className="block w-full py-3 md:py-4 rounded-lg border border-primary/30 text-primary font-headline font-black uppercase tracking-[0.1em] text-xs md:text-sm text-center hover:bg-primary/5 transition-colors"
+                    >
+                      {t('course.render.details')}
+                    </Link>
+                  ) : (
+                    <a
+                      href={course.detailLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full py-3 md:py-4 rounded-lg border border-primary/30 text-primary font-headline font-black uppercase tracking-[0.1em] text-xs md:text-sm text-center hover:bg-primary/5 transition-colors"
+                    >
+                      {t('course.render.details')}
+                    </a>
+                  )}
+                  {course.hasGift ? (
                     <Link
                       to="/qua-tang-uu-dai"
                       className="flex w-full items-center justify-center gap-2 py-3 md:py-4 rounded-lg border border-dashed border-primary-container/50 bg-primary-container/10 text-primary-container font-headline font-black uppercase tracking-[0.1em] text-xs md:text-sm text-center hover:bg-primary-container/20 transition-colors"
@@ -278,49 +319,93 @@ export default function Academy() {
                       <Gift className="size-4" />
                       {language === 'vi' ? 'QUÀ TẶNG ƯU ĐÃI' : 'GIFTS & OFFERS'}
                     </Link>
+                  ) : (
+                    hasAnyGift && <div aria-hidden="true" className="hidden lg:block py-3 md:py-4 text-xs md:text-sm border border-transparent">&nbsp;</div>
                   )}
-                  <a
-                    href={course.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <ExtButton
+                    href={course.registerLink}
                     className="block w-full py-3 md:py-4 rounded-lg bg-primary text-on-primary-fixed font-headline font-black uppercase tracking-[0.1em] text-xs md:text-sm text-center shadow-[0_0_20px_rgba(255,122,47,0.2)] hover:scale-[1.02] transition-transform"
                   >
                     {language === 'vi' ? 'ĐĂNG KÝ' : 'REGISTER'}
-                  </a>
+                  </ExtButton>
                 </div>
-              </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-10">
-          <div className="glass-card rounded-2xl border border-on-surface/10 p-6 md:p-8">
-            <div className="flex flex-col items-center justify-center gap-6 text-center">
-              <div className="max-w-2xl">
-                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">
-                  {language === 'vi' ? 'COMBO' : 'COMBO'}
+        {/* Combos */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="glass-card rounded-2xl border border-on-surface/10 p-6 md:p-8 flex flex-col items-center justify-center gap-4 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">COMBO</p>
+            <h3 className="text-2xl font-headline font-black uppercase tracking-tight text-on-surface">
+              {language === 'vi' ? 'Combo 2 khoá học' : '2-course combo'}
+            </h3>
+            <span className="inline-block rounded-full bg-primary/15 px-4 py-1 text-sm font-black uppercase tracking-widest text-primary">
+              {language === 'vi' ? 'Giảm thêm 10%' : 'Extra 10% off'}
+            </span>
+            <ExtButton
+              href={combo2Link}
+              className="mt-2 inline-flex items-center justify-center rounded-xl border border-primary/30 px-8 py-3 font-headline font-extrabold uppercase tracking-widest text-sm text-primary hover:bg-primary/5 transition-colors"
+            >
+              {language === 'vi' ? 'LIÊN HỆ ĐĂNG KÝ' : 'CONTACT TO REGISTER'}
+            </ExtButton>
+          </div>
+
+          <div className="glass-card relative rounded-2xl border border-primary/30 p-6 md:p-8 lg:col-span-2 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <span className="absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow-lg">
+              Hot!
+            </span>
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">COMBO</p>
+              <h3 className="mt-2 text-2xl font-headline font-black uppercase tracking-tight text-on-surface">
+                {language === 'vi' ? 'Combo 3 khoá học' : '3-course combo'}
+              </h3>
+              <p className="mt-2 text-lg font-black tracking-widest text-on-surface/40 line-through">
+                {language === 'vi' ? renderVnd('8.000.000đ') : '8,000,000 VND'}
+              </p>
+              <p className="mt-1 text-xs text-on-surface-variant">
+                RENDER AI + ARCHVIZ AI VIDEO + AI AGENTS FOR ARCHITECT
+              </p>
+            </div>
+            <div className="flex flex-col items-center gap-4">
+              <div className="rounded-2xl border border-primary/20 bg-primary/10 px-8 py-4 text-center">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface/70">
+                  {language === 'vi' ? 'Giá đăng ký sớm' : 'Early-bird price'}
                 </p>
-                <h3 className="mt-2 text-2xl font-headline font-black uppercase tracking-tight text-on-surface">
-                  {language === 'vi' ? <>2 KHOÁ: {renderVnd('5.999.000đ')}</> : '2 COURSES: 5,999,000 VND'}
-                </h3>
-                <span className="mt-3 inline-block rounded-full bg-primary/15 px-4 py-1 text-[11px] font-black uppercase tracking-widest text-primary">
-                  {language === 'vi' ? 'Tiết kiệm 70%' : 'Save 70%'}
-                </span>
-                <p className="mt-3 text-sm text-on-surface-variant">
-                  AI AGENTS FOR ARCHITECT + ARCHVIZ AI VIDEO
+                <p className="mt-1 text-3xl md:text-4xl font-black tracking-wider text-on-surface">
+                  {language === 'vi' ? renderVnd('6.999.000đ') : '6,999,000 VND'}
                 </p>
               </div>
-              <a
-                href={comboLink}
-                target="_blank"
-                rel="noopener noreferrer"
+              <ExtButton
+                href={combo3Link}
                 className="inline-flex items-center justify-center rounded-xl bg-primary px-10 py-4 text-center font-headline font-extrabold uppercase tracking-widest text-on-primary shadow-[0_0_40px_rgba(203,123,62,0.28)] transition-transform hover:scale-[1.01]"
               >
                 {language === 'vi' ? 'ĐĂNG KÝ COMBO' : 'REGISTER COMBO'}
-              </a>
+              </ExtButton>
             </div>
           </div>
         </div>
+
+        {/* Course notes */}
+        <ul className="mt-10 glass-card rounded-2xl border border-on-surface/10 p-6 md:p-8 space-y-2 text-sm text-on-surface-variant list-disc pl-10 md:pl-12">
+          {(language === 'vi' ? [
+            'Có xuất hóa đơn VAT.',
+            'Học qua video trên website, chủ động thời gian.',
+            'Support qua nhóm chung hoặc nhắn tin riêng.',
+            'Khóa học được cập nhật liên tục theo xu hướng AI mới nhất.',
+            'Gắn tag “Học viên” → Luôn được áp dụng các mức giảm giá sâu nhất khi mua các sản phẩm NBOX AI.',
+            'Các App tặng kèm (tùy khóa học) - Học viên có quyền truy cập trọn đời (Miễn phần phí thuê app). Chi phí mua Gateway tạo ảnh/Credit tạo video chưa bao gồm.',
+          ] : [
+            'VAT invoices available.',
+            'Learn via videos on the website, at your own pace.',
+            'Support via the shared group or private messages.',
+            'Courses are continuously updated with the latest AI trends.',
+            'Tagged as “Student” → always get the deepest discounts on NBOX AI products.',
+            'Bonus apps (depending on the course) - lifetime access for students (no app rental fee). Image-generation Gateway / video credits are not included.',
+          ]).map((item, idx) => (
+            <li key={idx}>{item}</li>
+          ))}
+        </ul>
       </section>
 
       {/* Testimonials Slider */}
