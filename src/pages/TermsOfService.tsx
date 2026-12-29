@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSEO } from '../hooks/useSEO';
 import { getLenis } from '../motion/lenisStore';
 
-const LAST_UPDATED = '12/05/2026';
+const LAST_UPDATED = '29/12/2026';
 const CONTACT_EMAIL = 'info.nboxvisual@gmail.com';
 
 interface Section {
@@ -87,7 +87,7 @@ const COPY: Record<'vi' | 'en', Copy> = {
         id: 'payment',
         title: '6. Thanh toán và hóa đơn',
         body: [
-          'Giá niêm yết là giá VND, chưa bao gồm thuế VAT 8% và phí mua key gateway (nếu có), trừ khi nêu rõ.',
+          'Giá niêm yết là giá VND, chưa bao gồm thuế VAT (theo thuế suất hiện hành tại thời điểm mua) và phí mua key gateway (nếu có), trừ khi nêu rõ.',
           'Thanh toán qua chuyển khoản ngân hàng Việt Nam, hoặc qua các kênh khác do NBOX AI chỉ định.',
           'Doanh nghiệp được hỗ trợ xuất hóa đơn VAT đầy đủ trong vòng 30 ngày kể từ ngày thanh toán.',
           'Đơn hàng dịch vụ render/video bắt đầu được thực hiện sau khi nhận đủ thông tin yêu cầu và tạm ứng (nếu áp dụng).',
@@ -234,7 +234,7 @@ const COPY: Record<'vi' | 'en', Copy> = {
         id: 'payment',
         title: '6. Payment and invoicing',
         body: [
-          'Listed prices are in VND, exclusive of 8% VAT and any gateway-key purchase fee, unless stated otherwise.',
+          'Listed prices are in VND, exclusive of VAT (at the rate in force at the time of purchase) and any gateway-key purchase fee, unless stated otherwise.',
           'Payment via Vietnamese bank transfer or any other channel designated by NBOX AI.',
           'Businesses receive full VAT invoices within 30 days of payment.',
           'Render/video service orders begin after we receive complete brief and deposit (if applicable).',
