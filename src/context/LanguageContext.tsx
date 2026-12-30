@@ -214,7 +214,7 @@ const translations: Record<Language, Record<string, string>> = {
     'partners.pricing.ai_service.title': 'AI SERVICE',
     'partners.pricing.ai_service.subtitle': 'ARCHITECTURAL & REAL ESTATE AI SERVICES',
     'partners.pricing.ai_service.desc': 'Providing specialized AI services, helping individuals and businesses create images, improve renders, and produce project videos quickly and with high quality.',
-    'partners.pricing.note': 'Price does not include 8% VAT and gateway key purchase fee',
+    'partners.pricing.note': 'Price does not include VAT (at the prevailing rate) and gateway key purchase fee',
   },
   vi: {
     'nav.home': 'Giới thiệu',
@@ -419,7 +419,7 @@ const translations: Record<Language, Record<string, string>> = {
     'partners.pricing.ai_service.title': 'DỊCH VỤ AI',
     'partners.pricing.ai_service.subtitle': 'DỊCH VỤ AI KIẾN TRÚC & BẤT ĐỘNG SẢN',
     'partners.pricing.ai_service.desc': 'Cung cấp các dịch vụ AI chuyên biệt, giúp cá nhân và doanh nghiệp tạo hình ảnh, cải thiện render và sản xuất video dự án nhanh chóng, chất lượng cao.',
-    'partners.pricing.note': ' Giá chưa bao gồm 8% VAT và phí mua key gateway',
+    'partners.pricing.note': ' Giá chưa bao gồm VAT (theo thuế suất hiện hành) và phí mua key gateway',
   }
 };
 
